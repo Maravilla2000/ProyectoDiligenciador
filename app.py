@@ -225,14 +225,19 @@ def render_individual() -> tuple[list[dict], list[dict]]:
     st.subheader("3. Datos de la Víctima")
     col5, col6 = st.columns(2)
     with col5:
-        vic_nombre = st.text_input("Nombre Víctima", "YOLANDA SANTAMARIA MARROQUÍN")
-        vic_genero = st.selectbox("Género", ["Femenino", "Masculino"], key="g_vic")
-        vic_edad = st.text_input("Edad Víctima", "52")
+        vic_nombre = st.text_input("Nombre Víctima", "")
+        vic_genero = st.selectbox(
+            "Género (opcional)",
+            ["", "Femenino", "Masculino"],
+            format_func=lambda genero: genero or "No especificado",
+            key="g_vic",
+        )
+        vic_edad = st.text_input("Edad Víctima", "")
     with col6:
-        vic_dui = st.text_input("DUI Víctima (Puedes ingresar los números)", "02956955-0")
+        vic_dui = st.text_input("DUI Víctima (Puedes ingresar los números)", "")
         vic_residencia = st.text_area(
             "Residencia Víctima",
-            "Comunidad los Almendros, Cantón Punta Remedios, municipio de Acajutla",
+            "",
             height=100,
         )
 
@@ -303,11 +308,11 @@ def render_multiple() -> tuple[list[dict], list[dict]]:
     st.subheader("3. Víctimas")
     if "df_vic" not in st.session_state:
         st.session_state.df_vic = pd.DataFrame([{
-            "Nombre": "YOLANDA SANTAMARIA MARROQUÍN",
-            "Género": "Femenino",
-            "Edad": "52",
-            "DUI": "02956955-0",
-            "Residencia": "Comunidad los Almendros, Acajutla",
+            "Nombre": "",
+            "Género": "",
+            "Edad": "",
+            "DUI": "",
+            "Residencia": "",
         }])
 
     df_victimas = st.data_editor(st.session_state.df_vic, num_rows="dynamic", use_container_width=True, key="tabla_vic_editor")

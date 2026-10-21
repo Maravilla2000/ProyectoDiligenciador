@@ -8,6 +8,7 @@ from generador import (
     unir_con_y,
     convertir_identidad_a_letras,
     formatear_edad,
+    preparar_gramatica,
 )
 
 
@@ -121,3 +122,31 @@ class TestFormatearEdad:
 
     def test_texto_no_numerico_oficio(self):
         assert formatear_edad("desconocida", para_acta=False) == "desconocida"
+
+
+class TestPrepararGramaticaVictimas:
+
+    def test_victima_solo_con_nombre_no_agrega_datos_vacios(self):
+        datos = preparar_gramatica({
+            "lista_imputados": [],
+            "lista_victimas": [{"Nombre": "MARÍA LÓPEZ"}],
+        })
+
+        assert datos["bloque_victimas_remision"] == "MARÍA LÓPEZ"
+        assert datos["bloque_victimas_oficios"] == "MARÍA LÓPEZ"
+        assert datos["a_las_victimas_oficio"] == "la víctima"
+
+    def test_victima_con_datos_conserva_solo_los_datos_ingresados(self):
+        datos = preparar_gramatica({
+            "lista_imputados": [],
+            "lista_victimas": [{
+                "Nombre": "MARÍA LÓPEZ",
+                "Género": "Femenino",
+                "Edad": "30",
+                "DUI": "",
+                "Residencia": "",
+            }],
+        })
+
+        assert datos["bloque_victimas_remision"] == "la señora MARÍA LÓPEZ de treinta años de edad"
+        assert datos["bloque_victimas_oficios"] == "MARÍA LÓPEZ de 30 años de edad"

@@ -189,38 +189,43 @@ def preparar_gramatica(datos_caso: dict) -> dict:
     # === VÍCTIMAS ===
     v_nombres_acta, v_nombres_oficio = [], []
     for i, v in enumerate(victimas):
-        fem = v.get("Género", "").lower() == "femenino"
+        genero = v.get("Género", "").lower()
+        fem = genero == "femenino"
         trato = "la señora" if fem else "el señor"
         ident = "identificada" if fem else "identificado"
 
-        # Conversión de Edad
         edad_acta = formatear_edad(v.get('Edad', ''), para_acta=True)
         edad_oficio = formatear_edad(v.get('Edad', ''), para_acta=False)
         v['Edad_Acta'] = edad_acta
         v['Edad_Oficio'] = edad_oficio
 
-        # Conversión de DUI de la Víctima
         dui_raw = v.get('DUI', '')
         dui_acta = convertir_identidad_a_letras(dui_raw, para_acta=True)
         dui_oficio = convertir_identidad_a_letras(dui_raw, para_acta=False)
         v['DUI_Acta'] = dui_acta
         v['DUI_Oficio'] = dui_oficio
 
-        v_nombres_acta.append(
-            f"{trato} {v['Nombre']} de {edad_acta} años de edad, residente en {v['Residencia']}, "
-            f"{ident} con documento único de identidad número {dui_acta}"
-        )
+        nombre = v['Nombre']
+        datos_acta = [f"de {edad_acta} años de edad"] if edad_acta else []
+        if v.get('Residencia'):
+            datos_acta.append(f"residente en {v['Residencia']}")
+        if dui_acta:
+            datos_acta.append(f"{ident} con documento único de identidad número {dui_acta}")
+        t_acta = f"{trato} {nombre}" if genero else nombre
+        if datos_acta:
+            t_acta += " " + ", ".join(dato for dato in datos_acta if dato)
+        v_nombres_acta.append(t_acta)
 
-        # 🔹 Oficios: incluir DUI en NÚMERO justo después de la edad
-        dui_txt_oficio = (
-            f", con documento único de identidad número {dui_oficio}"
-            if dui_oficio else ""
-        )
-        t_oficio = (
-            f"{v['Nombre']} de {edad_oficio} años de edad"
-            f"{dui_txt_oficio}, "
-            f"residente en {v['Residencia']}"
-        )
+        datos_oficio = [f"de {edad_oficio} años de edad"] if edad_oficio else []
+        if dui_oficio:
+            datos_oficio.append(f"con documento único de identidad número {dui_oficio}")
+        if v.get('Residencia'):
+            datos_oficio.append(f"residente en {v['Residencia']}")
+        t_oficio = nombre
+        if datos_oficio:
+            t_oficio += " " + ", ".join(dato for dato in datos_oficio if dato)
+        elif genero:
+            t_oficio = f"{trato} {nombre}"
         v_nombres_oficio.append(f"{i+1}) {t_oficio}" if len(victimas) > 1 else t_oficio)
 
     datos_caso["bloque_victimas_remision"] = unir_con_y(v_nombres_acta)
@@ -230,7 +235,11 @@ def preparar_gramatica(datos_caso: dict) -> dict:
     )
     datos_caso["a_las_victimas_oficio"] = (
         "las víctimas" if len(victimas) > 1 
-        else ("la señora" if victimas and victimas[0].get("Género", "").lower() == "femenino" else "el señor")
+        else (
+            "la víctima"
+            if not victimas or not victimas[0].get("Género")
+            else ("la señora" if victimas[0].get("Género", "").lower() == "femenino" else "el señor")
+        )
     ) if victimas else "la víctima"
 
     # 🔹 Variables adicionales de identificación de víctimas para oficios (en NÚMERO)
