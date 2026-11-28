@@ -68,8 +68,7 @@ CATALOGO_AGENTES = [
     {'grado': 'AGTE.', 'nombre': 'BLANCA MARISOL ALVAREZ RIVAS', 'oni_letras': 'treinta y cinco mil novecientos setenta y siete', 'oni_numeros': '35977'},
     {'grado': 'AGTE.', 'nombre': 'DANILO ARMANDO CASTANEDA RUIZ', 'oni_letras': 'treinta y seis mil doscientos quince', 'oni_numeros': '36215'},
     {'grado': 'AGTE.', 'nombre': 'ANA IRIS LOPEZ ESPINOZA', 'oni_letras': 'treinta y seis mil cuatrocientos diez', 'oni_numeros': '36410'},
-    {'grado': 'AGTE.', 'nombre': 'GERARDO ENRIQUE HERNANDEZ MARAVILLA', 'oni_letras': 'treinta y seis mil seiscientos noventa y tres', 'oni_numeros': '36693'},
-    {'grado': 'OTRO / MANUAL', 'nombre': 'OTRO / INGRESAR MANUALMENTE', 'oni_letras': '', 'oni_numeros': ''}
+    {'grado': 'AGTE.', 'nombre': 'GERARDO ENRIQUE HERNANDEZ MARAVILLA', 'oni_letras': 'treinta y seis mil seiscientos noventa y tres', 'oni_numeros': '36693'}
 ]
 
 # --- Constante para detectar cuándo usar delito manual en modo múltiple ---

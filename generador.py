@@ -1,6 +1,7 @@
 import os
 import re
 from docxtpl import DocxTemplate
+from excel_generator import generar_cuadros_excel
 
 # Map de dígitos para conversión de Identidades y DUIs a letras
 DIGIT_MAP = {
@@ -423,6 +424,8 @@ def generar_paquete_diligencias(datos_caso: dict, carpeta_salida="expediente_gen
             out_ruta = os.path.join(carpeta_salida, out_name)
             doc.save(out_ruta)
             archivos_generados.append(out_ruta)
+
+    archivos_generados.extend(generar_cuadros_excel(datos_caso, carpeta_salida))
 
     if not archivos_generados:
         raise FileNotFoundError("Plantillas .docx no encontradas.")

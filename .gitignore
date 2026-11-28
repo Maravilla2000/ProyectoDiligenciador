@@ -21,6 +21,7 @@ dist/
 # Archivos temporales de Word
 ~$*.docx
 ~$*.xlsx
+CUADRO DE PERSONAS DETENIDAS.xlsx
 
 # IDE
 .vscode/

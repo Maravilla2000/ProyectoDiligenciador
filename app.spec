@@ -16,6 +16,7 @@ datas = streamlit_datas + tzdata_datas + [
     (os.path.join(project_dir, "04_OFICIO_PDH_PLANTILLA.docx"), "."),
     (os.path.join(project_dir, "05_OFICIO_CUSTODIA_911_PLANTILLA.docx"), "."),
     (os.path.join(project_dir, "06_ACTA_DE_IDENTIFICACION_PLANTILLA.docx"), "."),
+    (os.path.join(project_dir, "plantilla_cuadro_personas_detenidas.xlsx"), "."),
 ]
 datas += copy_metadata("streamlit")
 
@@ -27,6 +28,10 @@ a = Analysis(
     hiddenimports=[
         "catalogo",
         "generador",
+        "diligenciador.aplicacion",
+        "diligenciador.interfaz.formularios",
+        "diligenciador.servicios.captores",
+        "diligenciador.servicios.expedientes",
         *streamlit_hiddenimports,
         *tzdata_hiddenimports,
     ],
